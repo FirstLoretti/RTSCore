@@ -5,10 +5,11 @@ using System.Text;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-using RTSCore.Application;
 using RTSCore.Application.Authentication;
 using RTSCore.Application.Common;
 using RTSCore.Domain.Common;
+using RTSCore.Domain.Entities.Users;
+using RTSCore.Domain.Errors;
 
 namespace RTSCore.Infrastructure.Authentication;
 

@@ -7,7 +7,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-using RTSCore.Application.Campaign.UnitRecruitment;
+using RTSCore.Application.Campaign.UnitRecruitment.CancelRecruitment;
 using RTSCore.Domain.Entities.Armies;
 using RTSCore.Domain.Entities.Campaigns;
 using RTSCore.Domain.Entities.Factions;
@@ -38,7 +38,7 @@ public sealed class CancelRecruitIntegrationTests(TestFixture testFixture) : IAs
         using (var scope = testFixture.ServiceProvider.CreateScope())
         {
             var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
-            var result = await mediator.Send(new CancelRecruitCommand(army.Id, unitId));
+            var result = await mediator.Send(new CancelRecruitmentCommand(army.Id, unitId));
 
             result.IsSuccess.Should().BeTrue();
         }

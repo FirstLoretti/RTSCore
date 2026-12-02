@@ -4,6 +4,8 @@ using MediatR;
 
 using RTSCore.Application.Repositories;
 using RTSCore.Domain.Common;
+using RTSCore.Domain.Entities.Users;
+using RTSCore.Domain.Errors;
 
 namespace RTSCore.Application.Authentication.Refresh;
 

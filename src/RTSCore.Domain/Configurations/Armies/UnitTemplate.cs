@@ -6,7 +6,7 @@ namespace RTSCore.Domain.Configurations.Armies;
 public sealed record UnitTemplate
 {
     public required UnitType Type { get; init; }
-    public required string DisplayName { get; init; } = string.Empty;
+    public required string DisplayName { get; init; }
     public required int Cost { get; init; }
     public required int MaxHealth { get; init; }
     public required int Damage { get; init; }

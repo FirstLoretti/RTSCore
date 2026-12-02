@@ -12,7 +12,14 @@ public class WorldInitializerTests
     {
         HashSet<FactionType> playersFactions = [FactionType.England, FactionType.France];
 
-        var result = WorldInitializer.Initialize(CampaignId.New(), playersFactions, TestData.FactionCatalog, TestData.CityCatalog);
+        var result = WorldInitializer.Initialize(
+            CampaignId.New(),
+            playersFactions,
+            TestData.FactionCatalog,
+            TestData.CityCatalog,
+            TestData.BuildingCatalog,
+            TestData.UnitCatalog
+        );
 
         result.Campaign.Id.Should().NotBe(CampaignId.Empty);
         result.Cities.Count.Should().Be(TestData.FactionCatalog.AllTemplates.SelectMany(f => f.CityPresets).Count());

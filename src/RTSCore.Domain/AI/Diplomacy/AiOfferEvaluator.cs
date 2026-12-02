@@ -35,7 +35,7 @@ public static class AiOfferEvaluator
 
         var score = CalculateTradeScore(relation, personality, opponentFaction);
 
-        return score > personality.Diplomacy.TradeThreshold;
+        return score > personality.DiplomacyWeights.TradeThreshold;
     }
 
     internal static bool IsPeaceOfferProfitable(
@@ -49,7 +49,7 @@ public static class AiOfferEvaluator
 
         var score = CalculatePeaceScore(faction, personality, opponentFaction, relation);
 
-        return score > personality.Diplomacy.PeaсeThreshold;
+        return score > personality.DiplomacyWeights.PeaсeThreshold;
     }
 
     internal static bool IsDeclareWarProfitable(
@@ -64,7 +64,7 @@ public static class AiOfferEvaluator
 
         var score = CalculateWarScore(relation, faction, personality, opponentFaction);
 
-        return score > personality.Diplomacy.WarThreshold;
+        return score > personality.DiplomacyWeights.WarThreshold;
     }
 
     private static int CalculateWarScore(
@@ -80,8 +80,8 @@ public static class AiOfferEvaluator
         var powerScore = float.Clamp((powerRatio - 1f) * 100f, 0f, 100f);
 
         return (int)(
-            (relationScore * personality.Diplomacy.WarRelationWeight) +
-            (powerScore * personality.Diplomacy.WarPowerWeight)
+            (relationScore * personality.DiplomacyWeights.WarRelationWeight) +
+            (powerScore * personality.DiplomacyWeights.WarPowerWeight)
         );
     }
 
@@ -94,13 +94,13 @@ public static class AiOfferEvaluator
         var standingScore = (int)((relation.Standing + DiplomacyRelation.MaxStanding) * 0.5f);
 
         var economicScore = Math.Min(
-            opponent.CitiesCount * personality.Diplomacy.PartnerTradeScorePerCity,
+            opponent.CitiesCount * personality.DiplomacyWeights.PartnerTradeScorePerCity,
             DiplomacyRelation.MaxStanding
         );
 
         return (int)(
-            (standingScore * personality.Diplomacy.TradeStandingWeight) +
-            (economicScore * personality.Diplomacy.TradeEconomicWeight)
+            (standingScore * personality.DiplomacyWeights.TradeStandingWeight) +
+            (economicScore * personality.DiplomacyWeights.TradeEconomicWeight)
         );
     }
 
@@ -118,8 +118,8 @@ public static class AiOfferEvaluator
         var standingScore = (relation.Standing + 100) * 0.5f;
 
         return (int)(
-            (powerScore * personality.Diplomacy.PeacePowerWeight) +
-            (standingScore * personality.Diplomacy.PeaceStandingWeight)
+            (powerScore * personality.DiplomacyWeights.PeacePowerWeight) +
+            (standingScore * personality.DiplomacyWeights.PeaceStandingWeight)
         );
     }
 }

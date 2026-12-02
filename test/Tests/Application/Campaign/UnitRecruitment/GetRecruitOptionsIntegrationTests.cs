@@ -4,7 +4,7 @@ using MediatR;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using RTSCore.Application.Campaign.UnitRecruitment;
+using RTSCore.Application.Campaign.UnitRecruitment.RecruitmentOptions;
 using RTSCore.Domain.Entities.Armies;
 using RTSCore.Infrastructure.Persistence;
 
@@ -29,7 +29,7 @@ public sealed class GetRecruitOptionsIntegrationTests(TestFixture testFixture) :
         using (var scope = testFixture.ServiceProvider.CreateScope())
         {
             var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
-            var options = await mediator.Send(new GetRecruitOptionsQuery(city.Id));
+            var options = await mediator.Send(new GetRecruitmentOptionsQuery(city.Id));
 
             options.Should().ContainSingle().Which.Type.Should().Be(UnitType.Peasant);
         }

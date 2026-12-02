@@ -15,7 +15,7 @@ public static class GameErrors
     public static Error CantMoveWithoutGeneral { get; }
         = new("Army.CantMoveWithoutGeneral", "Army cannot move without general.");
     public static Error UnitNotInTargetArmy(UnitId unitId, ArmyId armyId) =>
-        new("Army.UnitNotInThisArmy", $"Unit: {unitId} is not exist in army: {armyId}.");
+        new("Army.UnitNotInThisArmy", $"Unit: {unitId} is not exist in army: {armyId}.", ErrorType.NotFound);
     public static Error CantCancelRecruitmentUnitUnsuitableCondition(bool isAlive, bool isRecruited) =>
         new("Army.CantCancelRecruitmentUnitUnsuitableCondition",
             $"Cannot cancel recruitment, unit in unsuitable condition isAlive: {isAlive}, isRecruited {isRecruited}.");
@@ -33,7 +33,7 @@ public static class GameErrors
     public static Error CantCancelAlreadyConstructed { get; }
         = new("City.CantCancelAlreadyConstructed", "Cannot cancel an already constructed building.");
     public static Error BuildingNotInTargetCity(BuildingId buildingId, CityId cityId) =>
-        new("City.BuildingNotInTargetCity", $"Building: {buildingId} is not exist in city: {cityId}.");
+        new("City.BuildingNotInTargetCity", $"Building: {buildingId} is not exist in city: {cityId}.", ErrorType.NotFound);
 
     public static Error CantTradeWithEnemy { get; }
         = new("Diplomacy.CantTradeWithEnemy", "Cannot trade with an enemy faction.");

@@ -8,5 +8,5 @@ public sealed record CityPreset(
     CityType Type,
     string DisplayName,
     Vector2 Coordinates,
-    IReadOnlyList<BuildingTemplate> InitialBuildings
+    IReadOnlyCollection<BuildingType> InitialBuildings
 );

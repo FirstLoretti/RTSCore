@@ -84,8 +84,8 @@ public sealed class AiRecruiter
     {
         float multiplier = unit.Category switch
         {
-            UnitCategory.Infantry => personality.Unit.InfantryMultiplier,
-            UnitCategory.RangeInfantry => personality.Unit.RangeInfantryMultiplier,
+            UnitCategory.Infantry => personality.UnitWeights.InfantryMultiplier,
+            UnitCategory.RangeInfantry => personality.UnitWeights.RangeInfantryMultiplier,
             _ => throw new SwitchExpressionException($"Unhandled unit category {unit.Category}")
         };
 

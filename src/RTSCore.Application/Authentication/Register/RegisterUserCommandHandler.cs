@@ -1,14 +1,18 @@
 using MediatR;
 
+using RTSCore.Application.Common;
 using RTSCore.Application.Repositories;
 using RTSCore.Domain.Common;
+using RTSCore.Domain.Entities.Users;
+using RTSCore.Domain.Errors;
 
 namespace RTSCore.Application.Authentication.Register;
 
 public sealed class RegisterUserCommandHandler(
     IUnitOfWork unitOfWork,
     IJwtTokenProvider jwtTokenGenerator,
-    IRefreshTokenGenerator refreshTokenGenerator
+    IRefreshTokenGenerator refreshTokenGenerator,
+    IPasswordHasher passwordHasher
 ) : IRequestHandler<RegisterUserCommand, Result<AuthResponse>>
 {
     public async Task<Result<AuthResponse>> Handle(RegisterUserCommand request, CancellationToken ct)
@@ -33,6 +37,6 @@ public sealed class RegisterUserCommandHandler(
 
         if (isUserExist) return AuthErrors.UserAlreadyExist(request.Name);
 
-        return new User(request.Name, request.Password);
+        return new User(request.Name, passwordHasher.Hash(request.Password));
     }
 }

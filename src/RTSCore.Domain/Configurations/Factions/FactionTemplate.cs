@@ -8,7 +8,7 @@ public sealed record FactionTemplate(
     FactionType Type,
     string DisplayName,
     int Gold,
-    IReadOnlyList<CityPreset> CityPresets,
-    IReadOnlyList<ArmyPreset> ArmyPresets,
+    IReadOnlyCollection<CityPreset> CityPresets,
+    IReadOnlyCollection<ArmyPreset> ArmyPresets,
     AiPersonalityType AiPersonalityType
 );

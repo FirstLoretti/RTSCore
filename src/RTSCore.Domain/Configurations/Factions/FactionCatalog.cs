@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 
 namespace RTSCore.Domain.Configurations.Factions;
 
-public sealed class FactionCatalog(IReadOnlyList<FactionTemplate> templates)
+public sealed class FactionCatalog(IReadOnlyCollection<FactionTemplate> templates)
 {
     private readonly FrozenDictionary<FactionType, FactionTemplate> _factions = templates.ToFrozenDictionary(t => t.Type);
 

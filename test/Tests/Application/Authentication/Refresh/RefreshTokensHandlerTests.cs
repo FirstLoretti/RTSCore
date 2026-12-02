@@ -5,10 +5,11 @@ using FluentAssertions;
 using NSubstitute;
 using NSubstitute.ReceivedExtensions;
 
-using RTSCore.Application;
 using RTSCore.Application.Authentication;
 using RTSCore.Application.Authentication.Refresh;
 using RTSCore.Application.Repositories;
+using RTSCore.Domain.Entities.Users;
+using RTSCore.Domain.Errors;
 
 namespace Tests.Application.Authentication.Refresh;
 

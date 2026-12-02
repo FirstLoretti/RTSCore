@@ -4,6 +4,7 @@ using RTSCore.Application.Repositories;
 using RTSCore.Domain;
 using RTSCore.Domain.Entities.Campaigns;
 using RTSCore.Domain.Entities.Cities;
+using RTSCore.Infrastructure.Common;
 
 namespace RTSCore.Infrastructure.Persistence;
 

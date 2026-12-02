@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 using RTSCore.Application;
+using RTSCore.Domain.Entities.Users;
 
 namespace RTSCore.Infrastructure.Persistence.Configurations;
 

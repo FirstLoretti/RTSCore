@@ -1,7 +1,6 @@
 {
   "GameConfigurations": {
-    "Units": {
-      "Templates": [
+    "Units": [
         {
           "Type": "Peasant",
           "DisplayName": "Крестьяне",
@@ -16,7 +15,8 @@
           "TurnsToRecruit": 1,
           "Category": "Infantry",
           "AiUtility": 50,
-          "RequiredBuilding": "ReqruitBarrack"
+          "RequiredBuilding": "ReqruitBarrack",
+          "ProductuionCategory": "Military"
         },
         {
           "Type": "PeasantArcher",
@@ -32,7 +32,8 @@
           "TurnsToRecruit": 1,
           "Category": "RangeInfantry",
           "AiUtility": 50,
-          "RequiredBuilding": "ReqruitBarrack"
+          "RequiredBuilding": "ReqruitBarrack",
+          "ProductuionCategory": "Military"
         },
         {
           "Type": "Militia",
@@ -48,26 +49,27 @@
           "TurnsToRecruit": 2,
           "Category": "Infantry",
           "AiUtility": 67,
-          "RequiredBuilding": "MilitiaBarrack"
+          "RequiredBuilding": "MilitiaBarrack",
+          "ProductuionCategory": "Military"
         },
         {
-          "Type": "Bodyguard",
-          "DisplayName": "Телохранители Генерала",
-          "Cost": 0,
-          "MaxHealth": 250,
-          "Damage": 25,
-          "Armor": 5,
-          "Speed": 2,
-          "ExpKillReward": 125,
+          "Type": "MilitiaArcher",
+          "DisplayName": "Ополченецы Лучники",
+          "Cost": 300,
+          "MaxHealth": 100,
+          "Damage": 12,
+          "Armor": 1,
+          "Speed": 5,
+          "ExpKillReward": 31,
           "HealthGrowthRate": 1.1,
           "DamageGrowthRate": 1.1,
-          "TurnsToRecruit": 0,
-          "Category": "Infantry",
-          "AiUtility": 0,
-          "RequiredBuilding": ""
+          "TurnsToRecruit": 2,
+          "Category": "RangeInfantry",
+          "AiUtility": 67,
+          "RequiredBuilding": "MilitiaBarrack",
+          "ProductuionCategory": "Military"
         }
-      ]
-    },
+    ],
     "UnitConfiguration" : {
       "ExpToNextLevel":[100, 200, 400],
       "PowerWeights":{
@@ -80,40 +82,38 @@
       "MaxSize": 20,
       "MaxMovementPoints": 100
     },
-    "Cities": {
-      "Templates":[
+    "Cities": [
         {
           "Type": "Village",
           "DisplayName": "Деревня",
-          "MaxPopulation": 1000,
-          "GrowthRate": 0.03,
-          "TaxRatePerCitizen": 1,
+          "StartingPopulation": 100,
+          "PopulationForUpgrade": 1000,
           "ConstructableBuildings" :[
             "CultivatedField", 
             "ReqruitBarrack", 
             "Market"
-          ],
-          "Governor": "Peasant"
+          ]
         },
         {
           "Type": "Settlement",
-          "DisplayName" : "Посёлок",
-          "MaxPopulation": 3000,
-          "GrowthRate": 0.04,
-          "TaxRatePerCitizen": 1.1,
+          "DisplayName" : "Поселение",
+          "StartingPopulation": 1000,
+          "PopulationForUpgrade": 2000,
           "ConstructableBuildings":[
             "CultivatedField", 
             "ReqruitBarrack", 
             "Market",
+            "BigMarket",
             "CultivatedFieldComplex", 
             "MilitiaBarrack"
-          ],
-          "Governor": "Militia"
+          ]
         }
-      ]
+    ],
+    "CityConfiguration": {
+      "GrowthRate": 0.1,
+      "TaxPerCitizen": 0.25
     },
-    "Buildings": {
-      "Templates":[
+    "Buildings": [
         {
           "Type": "ReqruitBarrack",
           "DisplayName": "Сборное место",
@@ -138,7 +138,8 @@
           "AllowedCityTypes": ["Settlement"],
           "Category": "Military",
           "AiUtility": 50,
-          "RequiredBuildings": ["ReqruitBarrack"]
+          "RequiredBuildings": ["ReqruitBarrack"],
+          "Effects": []
         },
         {
           "Type": "Market",
@@ -200,32 +201,41 @@
             ],
           "RequiredBuildings":["CultivatedField"]
         }
-      ]
-    },
-    "Factions": {
-      "Templates":[
+    ],
+    "Factions": [
         {
           "Type": "England",
           "Name": "Англия",
           "Gold": 5000,
           "Cities": [
-            { "TemplateType": "Settlement", "Name": "Лондон", "Position": {"X": 10, "Y": 10} },
-            { "TemplateType": "Village", "Name": "Кланганфорд", "Position": {"X": 20, "Y": 20} }
+            { "Type": "Settlement", "DisplayName": "Лондон", "Coordinates": {"X": 10, "Y": 10} , "InitialBuildings": ["CultivatedField"]},
+            { "Type": "Village", "DisplayName": "Кланганфорд", "Coordinates": {"X": 20, "Y": 20}, "InitialBuildings":[] }
           ],
-          "AiPersonalityType": "Conqueror"
+          "Armies": [{"Faction": "England", "General": "Militia", "Units": ["PeasantArcher"], "Coordinates": {"X": 10, "Y": 10}}]
         },
         {
           "Type": "France",
           "Name": "Франция",
           "Gold": 5000,
           "Cities": [
-            { "TemplateType": "Settlement", "Name": "Париж", "Position": {"X": -10, "Y": -10} },
-            { "TemplateType": "Village", "Name": "Эгисхайм","Position": {"X": -20, "Y": -20} }
+            { "Type": "Settlement", "DisplayName": "Париж", "Coordinates": {"X": -10, "Y": -10}, "InitialBuildings": ["Market"] },
+            { "Type": "Village", "DisplayName": "Эгисхайм","Coordinates": {"X": -20, "Y": -20}, "InitialBuildings":[] }
           ],
-          "AiPersonalityType": "Defender"
+          "Armies": [{"Faction": "France", "General": "Militia", "Units": ["Peasant"], "Coordinates": {"X": -10, "Y": -10}}]
+        },
+        {
+          "Type": "Spain",
+          "Name": "Испания",
+          "Gold": 5000,
+          "Cities": [
+            { "Type": "Settlement", "DisplayName": "Maдрид", "Coordinates": {"X": 20, "Y": -20} , "InitialBuildings": ["ReqruitBarrack"]}
+          ],
+          "Armies": [
+            {"Faction": "Spain", "General": "Militia", "Units": ["Militia"], "Coordinates": {"X": 20, "Y": -20}},
+            {"Faction": "Spain", "General": "Militia", "Units": ["Militia"], "Coordinates": {"X": 30, "Y": -30}}
+          ]
         }
-      ]
-    },
+    ],
     "AutoBattle": {
       "WinnerCasualties": 0.3,
       "LoserCasualties": 1.0,
@@ -237,21 +247,14 @@
     },
     "Diplomacy": {
       "InitialStanding": 0,
-
       "AcceptPeaceOfferBonus": 25,
-      "RejectOfferPenalty": -5,
-
-      "MinStandingForTrade": -80,
       "AcceptTradeOfferBonus": 10,
-      "TradeIncomePerPartnerCity": 25,
       "CancelTradePenalty": -15,
-
       "DeclareWarPenalty": -50
     },
-    "Ai": {
-      "Personalities": {
-        "Conqueror": {
-          "StrategicType": "Conqueror",
+    "AiPersonalities": [
+        {
+          "Type": "Conqueror",
           "BudgetWeights": {
             "Construction": 0.75,
             "Recruitment": 1.25
@@ -265,11 +268,11 @@
             "MilitaryMultiplier": 1.15
           },
           "DiplomacyWeights": {
-            "TradePropensityScorePerPartnerCity": 10,
+            "PartnerTradeScorePerCity": 10,
             "WarPowerWeight": 0.5,
             "WarRelationWeight": 0.5,
             "WarThreshold": 40.0,
-            "PeaceDefeatWeight": 0.5,
+            "PeacePowerWeight": 0.5,
             "PeaceStandingWeight": 0.5,
             "PeaсeThreshold": 25.0,
             "TradeEconomicWeight": 0.5,
@@ -277,8 +280,8 @@
             "TradeThreshold": 30.0
           }
         },
-        "Defender": {
-          "StrategicType": "Defender",
+        {
+          "Type": "Defender",
           "BudgetWeights": {
             "Construction": 1.25,
             "Recruitment": 0.75
@@ -292,11 +295,11 @@
             "MilitaryMultiplier": 0.85
           },
           "DiplomacyWeights": {
-            "TradePropensityScorePerPartnerCity": 15,
+            "PartnerTradeScorePerCity": 15,
             "WarPowerWeight": 0.25,
             "WarRelationWeight": 0.25,
             "WarThreshold": 60.0,
-            "PeaceDefeatWeight": 0.5,
+            "PeacePowerWeight": 0.5,
             "PeaceStandingWeight": 1.0,
             "PeaсeThreshold": 25.0,
             "TradeEconomicWeight": 0.5,
@@ -304,7 +307,12 @@
             "TradeThreshold": 20.0
           }
         }
-      }
+    ],
+    "WorldConfiguration":{
+      "MinX": -2000,
+      "MinY": -2000,
+      "MaxX": 2000,
+      "MaxY": 2000
     }
   }
 }

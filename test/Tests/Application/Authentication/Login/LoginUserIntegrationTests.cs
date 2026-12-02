@@ -5,9 +5,9 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-using RTSCore.Application;
-using RTSCore.Application.Authentication;
 using RTSCore.Application.Authentication.Login;
+using RTSCore.Domain.Entities.Users;
+using RTSCore.Infrastructure.Authentication;
 using RTSCore.Infrastructure.Persistence;
 
 namespace Tests.Application.Authentication.Login;
@@ -16,14 +16,18 @@ namespace Tests.Application.Authentication.Login;
 public sealed class LoginUserIntegrationTests(TestFixture testFixture) : IAsyncLifetime
 {
     [Fact]
-    public async Task Handle_ShouldReturnTokensAndRemoveThenSaveRefreshToken()
+    public async Task Handle_ShouldReturnTokensRemoveRefreshTokenThenSaveNewRefreshToken()
     {
-        var user = new User("testName", "testPass");
-        var token = TestData.CreateRefreshToken(userId: user.Id);
+        User user;
+        RefreshToken token;
 
         using (var scope = testFixture.ServiceProvider.CreateScope())
         {
             var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var passwordHasher = scope.ServiceProvider.GetRequiredService<PasswordHasher>();
+
+            user = new User("testName", passwordHasher.Hash("testPass"));
+            token = TestData.CreateRefreshToken(user.Id);
 
             context.Users.Add(user);
             context.RefreshTokens.Add(token);

@@ -5,7 +5,7 @@ using RTSCore.Domain.Entities.Cities;
 
 namespace RTSCore.Domain.Configurations.Cities;
 
-public sealed class BuildingCatalog(IReadOnlyList<BuildingTemplate> templates)
+public sealed class BuildingCatalog(IReadOnlyCollection<BuildingTemplate> templates)
 {
     private readonly FrozenDictionary<BuildingType, BuildingTemplate> _buildings = templates.ToFrozenDictionary(t => t.Type);
 

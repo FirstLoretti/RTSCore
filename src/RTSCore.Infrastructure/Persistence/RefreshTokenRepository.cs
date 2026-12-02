@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 
-using RTSCore.Application;
-using RTSCore.Application.Authentication;
 using RTSCore.Application.Repositories;
+using RTSCore.Domain.Entities.Users;
+using RTSCore.Infrastructure.Common;
 
 namespace RTSCore.Infrastructure.Persistence;
 

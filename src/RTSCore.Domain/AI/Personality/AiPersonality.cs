@@ -6,8 +6,8 @@ namespace RTSCore.Domain.AI.Personality;
 
 public sealed record AiPersonality(
     AiPersonalityType Type,
-    AiBudgetWeights Budget,
-    AiUnitWeights Unit,
-    AiBuildingWeights Building,
-    AiDiplomacyWeights Diplomacy
+    AiBudgetWeights BudgetWeights,
+    AiUnitWeights UnitWeights,
+    AiBuildingWeights BuildingWeights,
+    AiDiplomacyWeights DiplomacyWeights
 );

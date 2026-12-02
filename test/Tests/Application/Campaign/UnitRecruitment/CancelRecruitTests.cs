@@ -4,7 +4,7 @@ using FluentAssertions;
 
 using NSubstitute;
 
-using RTSCore.Application.Campaign.UnitRecruitment;
+using RTSCore.Application.Campaign.UnitRecruitment.CancelRecruitment;
 using RTSCore.Application.Repositories;
 using RTSCore.Domain.Entities.Armies;
 using RTSCore.Domain.Errors;
@@ -15,14 +15,14 @@ public sealed class CancelRecruitTests
 {
     private readonly IUnitOfWork _unitOfWork = Substitute.For<IUnitOfWork>();
 
-    private CancelRecruitCommandHandler CreateHandler() => new(_unitOfWork);
+    private CancelRecruitmentCommandHandler CreateHandler() => new(_unitOfWork);
 
     [Fact]
     public async Task Handle_ShouldThrow_WhenArmyNotFound()
     {
         var handler = CreateHandler();
 
-        var action = () => handler.Handle(new CancelRecruitCommand(default, default), default);
+        var action = () => handler.Handle(new CancelRecruitmentCommand(default, default), default);
 
         await action.Should().ThrowAsync<NotFoundException>();
         await _unitOfWork.DidNotReceiveWithAnyArgs().SaveChangesAsync(default);
@@ -36,7 +36,7 @@ public sealed class CancelRecruitTests
         var unitId = UnitId.New();
         _unitOfWork.ArmyRepository.GetAsync(Arg.Any<ArmyId>(), Arg.Any<CancellationToken>()).Returns(army);
 
-        var result = await handler.Handle(new CancelRecruitCommand(army.Id, unitId), default);
+        var result = await handler.Handle(new CancelRecruitmentCommand(army.Id, unitId), default);
 
         result.IsFailure.Should().BeTrue();
         result.Error.Should().Be(GameErrors.UnitNotInTargetArmy(unitId, army.Id));

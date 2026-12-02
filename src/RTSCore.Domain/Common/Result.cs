@@ -6,6 +6,7 @@ namespace RTSCore.Domain.Common;
 
 public readonly struct Result
 {
+    [MemberNotNullWhen(false, nameof(Error))]
     public bool IsSuccess { get; }
 
     [MemberNotNullWhen(true, nameof(Error))]

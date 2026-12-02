@@ -1,13 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 
-using RTSCore.Application;
-using RTSCore.Application.Authentication;
 using RTSCore.Domain.AI;
 using RTSCore.Domain.Entities.Armies;
 using RTSCore.Domain.Entities.Campaigns;
 using RTSCore.Domain.Entities.Cities;
 using RTSCore.Domain.Entities.Diplomacy;
 using RTSCore.Domain.Entities.Factions;
+using RTSCore.Domain.Entities.Users;
 
 namespace RTSCore.Infrastructure.Persistence;
 

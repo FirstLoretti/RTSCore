@@ -4,7 +4,7 @@ using FluentAssertions;
 
 using NSubstitute;
 
-using RTSCore.Application.Campaign.UnitRecruitment;
+using RTSCore.Application.Campaign.UnitRecruitment.StartRecruitment;
 using RTSCore.Application.Repositories;
 using RTSCore.Domain.Entities.Armies;
 using RTSCore.Domain.Entities.Campaigns;

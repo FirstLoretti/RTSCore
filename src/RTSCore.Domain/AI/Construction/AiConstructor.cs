@@ -70,8 +70,8 @@ public sealed class AiConstructor
         foreach (var building in catalog.AllTemplates)
         {
             var multiplier = building.ProductionCategory == ProductionCategory.Military
-                ? personality.Building.MilitaryMultiplier
-                : personality.Building.EconomicMultiplier;
+                ? personality.BuildingWeights.MilitaryMultiplier
+                : personality.BuildingWeights.EconomicMultiplier;
 
             var utility = (int)(building.AiUtility * multiplier);
 

@@ -7,5 +7,5 @@ public sealed record CityTemplate(
     string DisplayName,
     int StartingPopulation,
     int PopulationForUpgrade,
-    IReadOnlyList<BuildingType> ConstructableBuildings
+    IReadOnlyCollection<BuildingType> ConstructableBuildings
 );

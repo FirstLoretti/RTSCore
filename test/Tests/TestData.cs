@@ -1,15 +1,12 @@
 using System.Collections.Frozen;
-using System.Collections.Immutable;
 using System.Numerics;
 
-using RTSCore.Application;
-using RTSCore.Application.Authentication;
 using RTSCore.Domain;
-using RTSCore.Domain.AI;
 using RTSCore.Domain.AI.Construction;
 using RTSCore.Domain.AI.Diplomacy;
 using RTSCore.Domain.AI.Personality;
 using RTSCore.Domain.AI.Recruitment;
+using RTSCore.Domain.Configurations;
 using RTSCore.Domain.Configurations.Armies;
 using RTSCore.Domain.Configurations.Armies.Combat;
 using RTSCore.Domain.Configurations.Cities;
@@ -21,6 +18,7 @@ using RTSCore.Domain.Entities.Campaigns;
 using RTSCore.Domain.Entities.Cities;
 using RTSCore.Domain.Entities.Diplomacy;
 using RTSCore.Domain.Entities.Factions;
+using RTSCore.Domain.Entities.Users;
 
 namespace Tests;
 
@@ -45,9 +43,8 @@ public static class TestData
         Type = UnitType.Peasant
     };
 
-    public static UnitCatalog UnitCatalog { get; } = new(
-        [
-           CreateUnitTemplate(maxHealth: 100) with
+    private static readonly List<UnitTemplate> Units = [
+        CreateUnitTemplate(maxHealth: 100) with
             {
                 Type = UnitType.Peasant,
                 Category = UnitCategory.Infantry,
@@ -61,8 +58,9 @@ public static class TestData
                 RequiredBuilding = BuildingType.MilitiaBarrack,
                 Cost = 100
             }
-        ]
-    );
+    ];
+
+    public static UnitCatalog UnitCatalog { get; } = new(Units);
 
     public static UnitStatsWeights UnitStatsWeights { get; } = new(Damage: 1f, Health: 1f);
 
@@ -134,50 +132,49 @@ public static class TestData
 
     private static IReadOnlyList<CityPreset> EnglandCityPresets { get; } =
     [
-        new(CityType.Settlement,"York", Vector2.One, [CreateBuildingTemplate() with {Type = BuildingType.Market}]),
+        new(CityType.Settlement,"York", Vector2.One, [BuildingType.Market]),
     ];
     private static IReadOnlyList<ArmyPreset> EnglandArmyPresets { get; } =
     [
-        new(FactionType.England, CreateUnitTemplate(maxHealth:100),[CreateUnitTemplate(maxHealth: 50)], Vector2.One)
+        new(FactionType.England, UnitType.Peasant, [UnitType.Peasant], Vector2.One)
     ];
 
     private static IReadOnlyList<CityPreset> FranceCityPresets { get; } =
     [
-        new(CityType.Settlement, "Paris", new (2f,2f), [CreateBuildingTemplate() with {Type = BuildingType.ReqruitBarrack}]),
+        new(CityType.Settlement, "Paris", new (2f,2f), [BuildingType.ReqruitBarrack]),
     ];
     private static IReadOnlyList<ArmyPreset> FranceArmyPresets { get; } =
     [
-        new(FactionType.England, CreateUnitTemplate(maxHealth:100),[CreateUnitTemplate(maxHealth: 50)], new (2f,2f))
+        new(FactionType.England, UnitType.Peasant,[UnitType.Peasant], new (2f,2f))
     ];
 
     private static IReadOnlyList<CityPreset> SpainCityPresets { get; } =
     [
         new(CityType.Village, "Madrid", new(3f, 3f), []),
-        new(CityType.Village, "Seville", new(4f, 4f), [CreateBuildingTemplate() with {Type = BuildingType.CultivatedField}])
+        new(CityType.Village, "Seville", new(4f, 4f), [BuildingType.CultivatedField])
     ];
     private static IReadOnlyList<ArmyPreset> SpainArmyPresets { get; } =
     [
-        new(FactionType.England, CreateUnitTemplate(maxHealth:100),[CreateUnitTemplate(maxHealth: 50)], new Vector2(5f,5f))
+        new(FactionType.England, UnitType.Peasant,[UnitType.Peasant], new Vector2(5f,5f))
     ];
 
-    public static FactionCatalog FactionCatalog { get; } = new(
-        [
-            new(FactionType.England, "England", 1000, EnglandCityPresets, EnglandArmyPresets, AiPersonalityType.Conqueror),
-            new(FactionType.France, "France", 1000, FranceCityPresets, FranceArmyPresets, AiPersonalityType.Conqueror),
-            new(FactionType.Spain, "Spain", 1000, SpainCityPresets, SpainArmyPresets, AiPersonalityType.Defender)
-        ]
-    );
+    private static readonly List<FactionTemplate> Factions = [
+        new(FactionType.England, "England", 1000, EnglandCityPresets, EnglandArmyPresets, AiPersonalityType.Conqueror),
+        new(FactionType.France, "France", 1000, FranceCityPresets, FranceArmyPresets, AiPersonalityType.Conqueror),
+        new(FactionType.Spain, "Spain", 1000, SpainCityPresets, SpainArmyPresets, AiPersonalityType.Defender)
+    ];
 
-    public static CityCatalog CityCatalog { get; } = new(
-        [
-            CreateCityTemplate() with {Type = CityType.Village},
-            CreateCityTemplate() with {Type = CityType.Settlement}
-        ]
-    );
+    public static FactionCatalog FactionCatalog { get; } = new(Factions);
 
-    public static BuildingCatalog BuildingCatalog { get; } = new(
-        [
-            CreateBuildingTemplate() with
+    private static readonly List<CityTemplate> Cities = [
+        CreateCityTemplate() with {Type = CityType.Village},
+        CreateCityTemplate() with {Type = CityType.Settlement}
+    ];
+
+    public static CityCatalog CityCatalog { get; } = new(Cities);
+
+    private static readonly List<BuildingTemplate> Buildings = [
+         CreateBuildingTemplate() with
             {
                 TurnsToConstruct = 1,
                 Type = BuildingType.ReqruitBarrack
@@ -214,8 +211,9 @@ public static class TestData
                 RequiredBuildings = [BuildingType.CultivatedField],
                 Effects = [new(BuildingEffectType.PopulationGrowth, 0.5f)]
             }
-        ]
-    );
+    ];
+
+    public static BuildingCatalog BuildingCatalog { get; } = new(Buildings);
 
     public static DiplomacyRelation CreateDiplomacyRelation(
         CampaignId? campaignId = null,
@@ -293,12 +291,12 @@ public static class TestData
         IncomingOffers: []
     );
 
-    public static AiCatalog AiCatalog { get; } = new(
-        [
-           AiPersonality with {Type = AiPersonalityType.Conqueror, Unit = new AiUnitWeights(2f, 1f)},
-           AiPersonality with {Type = AiPersonalityType.Defender, Unit = new AiUnitWeights(1f, 2f)},
-        ]
-    );
+    private static readonly List<AiPersonality> AiPersonalities = [
+        AiPersonality with {Type = AiPersonalityType.Conqueror, UnitWeights = new AiUnitWeights(2f, 1f)},
+        AiPersonality with {Type = AiPersonalityType.Defender, UnitWeights = new AiUnitWeights(1f, 2f)},
+    ];
+
+    public static AiCatalog AiCatalog { get; } = new(AiPersonalities);
 
     public static ProductionOption<TType> CreateProductionOption<TType>(TType type) where TType : Enum
         => new(
@@ -324,4 +322,19 @@ public static class TestData
         string? name = null,
         string? password = null
     ) => new(name ?? "testName", password ?? "testPass");
+
+    public static readonly GameConfigurations GameConfigurations = new()
+    {
+        AiPersonalities = AiPersonalities,
+        AutoBattle = AutoBattleConfiguration,
+        Buildings = Buildings,
+        Cities = Cities,
+        CityConfiguration = CityConfiguration,
+        Diplomacy = DiplomacyConfig,
+        Factions = Factions,
+        Movement = MovementConfiguration,
+        UnitConfiguration = UnitConfiguration,
+        Units = Units,
+        WorldConfiguration = WorldConfiguration
+    };
 }

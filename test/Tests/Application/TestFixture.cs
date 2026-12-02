@@ -6,6 +6,7 @@ using Npgsql;
 
 using Respawn;
 
+using RTSCore.Application;
 using RTSCore.Application.Authentication;
 using RTSCore.Application.Campaign.Lifecycle;
 using RTSCore.Application.Common;
@@ -13,7 +14,6 @@ using RTSCore.Application.Repositories;
 using RTSCore.Domain.AI;
 using RTSCore.Domain.AI.Construction;
 using RTSCore.Domain.AI.Recruitment;
-using RTSCore.Domain.Configurations;
 using RTSCore.Domain.Entities.Armies;
 using RTSCore.Domain.Entities.Armies.Combat;
 using RTSCore.Infrastructure.Authentication;
@@ -52,12 +52,7 @@ public sealed class TestFixture : IAsyncLifetime
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
         services.AddScoped<IRefreshTokenGenerator, RefreshTokenGenerator>();
         services.AddScoped<IJwtTokenProvider, JwtTokenProvider>();
-        services.AddSingleton<AiConstructor>();
-        services.AddSingleton<AiRecruiter>();
-        services.AddSingleton<AiTurnOrchestrator>();
-        services.AddSingleton<AutoBattleCalculator>();
-        services.AddSingleton<UnitStatsCalculator>();
-        RegisterGameConfigs(services);
+        services.AddApplicationLayer(TestData.GameConfigurations);
         var jwtSettings = new JwtSettings
         {
             Secret = "1000aSS+FFFFvZA...nrP122222-1Urg-vpppnoxmdkbplfkgob,z",
@@ -93,36 +88,4 @@ public sealed class TestFixture : IAsyncLifetime
     }
 
     public async Task ResetDatabaseAsync() => await _respawner.ResetAsync(_connection);
-
-    private static void RegisterGameConfigs(ServiceCollection services)
-    {
-        var gameConfig = new GameConfigurations()
-        {
-            WorldConfiguration = TestData.WorldConfiguration,
-
-            Units = TestData.UnitCatalog,
-            Factions = TestData.FactionCatalog,
-            Buildings = TestData.BuildingCatalog,
-            Cities = TestData.CityCatalog,
-            AiPersonalities = TestData.AiCatalog,
-            AiBudgetWeights = TestData.AiBudgetWeights,
-
-            Movement = TestData.MovementConfiguration,
-            Diplomacy = TestData.DiplomacyConfig,
-            AutoBattle = TestData.AutoBattleConfiguration,
-            UnitConfiguration = TestData.UnitConfiguration,
-            CityConfiguration = TestData.CityConfiguration
-        };
-
-        services.AddSingleton(gameConfig);
-
-        foreach (var property in typeof(GameConfigurations).GetProperties())
-        {
-            var value = property.GetValue(gameConfig);
-
-            ArgumentNullException.ThrowIfNull(value, property.Name);
-
-            services.AddSingleton(property.PropertyType, value);
-        }
-    }
 }

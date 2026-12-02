@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 
 using RTSCore.Domain.AI;
+using RTSCore.Domain.Configurations.Armies;
 using RTSCore.Domain.Configurations.Cities;
 using RTSCore.Domain.Configurations.Factions;
 using RTSCore.Domain.Entities.Armies;
@@ -16,7 +17,9 @@ public static class WorldInitializer
         CampaignId campaignId,
         IReadOnlyCollection<FactionType> playersFactions,
         FactionCatalog factionCatalog,
-        CityCatalog cityCatalog
+        CityCatalog cityCatalog,
+        BuildingCatalog buildingCatalog,
+        UnitCatalog unitCatalog
     )
     {
         var factionsTemplates = factionCatalog.AllTemplates;
@@ -44,7 +47,8 @@ public static class WorldInitializer
 
                 foreach (var building in preset.InitialBuildings)
                 {
-                    city.ConstructInstantly(building);
+                    var buildingTemplate = buildingCatalog.GetTemplate(building);
+                    city.ConstructInstantly(buildingTemplate);
                 }
 
                 cities.Add(city);
@@ -52,11 +56,13 @@ public static class WorldInitializer
 
             foreach (var preset in template.ArmyPresets)
             {
-                var army = Army.Create(faction.CampaignId, faction.Type, preset.Coordinates, preset.General);
+                var generalTemplate = unitCatalog.GetTemplate(preset.General);
+                var army = Army.Create(faction.CampaignId, faction.Type, preset.Coordinates, generalTemplate);
 
                 foreach (var unit in preset.Units)
                 {
-                    army.AddReadyUnit(unit);
+                    var unitTemplate = unitCatalog.GetTemplate(unit);
+                    army.AddReadyUnit(unitTemplate);
                 }
 
                 armies.Add(army);

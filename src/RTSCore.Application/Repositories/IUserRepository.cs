@@ -1,3 +1,5 @@
+using RTSCore.Domain.Entities.Users;
+
 namespace RTSCore.Application.Repositories;
 
 public interface IUserRepository
