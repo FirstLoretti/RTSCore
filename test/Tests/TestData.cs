@@ -308,7 +308,7 @@ public static class TestData
             AiUtility: 1
         );
 
-    public static WorldConfiguration WorldConfiguration { get; } = new(100f, 100f, 100f, 100f);
+    public static WorldConfiguration WorldConfiguration { get; } = new(0f, 100f, 0f, 100f);
 
     public static AutoBattleConfiguration AutoBattleConfiguration { get; } = new(0.5f, 1f, 0.5f);
 
