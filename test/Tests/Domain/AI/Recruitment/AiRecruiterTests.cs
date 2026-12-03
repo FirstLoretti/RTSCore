@@ -13,7 +13,7 @@ public class AiRecruiterTests
     [Fact]
     public void New_ShouldEvaluateUnitsAndOrder()
     {
-        var aiRecruiter = new AiRecruiter(UnitCatalog, TestData.AiCatalog, TestData.AiBudgetWeights);
+        var aiRecruiter = new AiRecruiter(UnitCatalog, TestData.AiCatalog);
 
         aiRecruiter.GetUnits(AiPersonalityType.Conqueror).First().Type.Should().Be(UnitType.Peasant);
         aiRecruiter.GetUnits(AiPersonalityType.Defender).First().Type.Should().Be(UnitType.PeasantArcher);
@@ -30,7 +30,7 @@ public class AiRecruiterTests
         {
             Cost = (int)((faction.Gold * TestData.AiBudgetWeights.Recruitment - 1) / 2f)
         };
-        var aiRecruiter = new AiRecruiter(UnitCatalog, TestData.AiCatalog, TestData.AiBudgetWeights);
+        var aiRecruiter = new AiRecruiter(UnitCatalog, TestData.AiCatalog);
 
         aiRecruiter.StartRecruitment(faction, AiPersonalityType.Conqueror, [army], [unit1, unit2]);
 
@@ -48,7 +48,7 @@ public class AiRecruiterTests
         var initialGold = faction.Gold;
         var army = TestData.CreateArmy();
         var option = TestData.CreateProductionOption(UnitType.Peasant) with { Cost = faction.Gold + 1 };
-        var aiRecruiter = new AiRecruiter(UnitCatalog, TestData.AiCatalog, TestData.AiBudgetWeights);
+        var aiRecruiter = new AiRecruiter(UnitCatalog, TestData.AiCatalog);
 
         aiRecruiter.StartRecruitment(faction, AiPersonalityType.Conqueror, [army], [option]);
 
@@ -63,7 +63,7 @@ public class AiRecruiterTests
         var initialGold = faction.Gold;
         var army = TestData.CreateArmy();
         var option = TestData.CreateProductionOption(UnitType.Peasant);
-        var aiRecruiter = new AiRecruiter(UnitCatalog, TestData.AiCatalog, TestData.AiBudgetWeights);
+        var aiRecruiter = new AiRecruiter(UnitCatalog, TestData.AiCatalog);
         FillArmy(army);
 
         aiRecruiter.StartRecruitment(faction, AiPersonalityType.Conqueror, [army], [option]);

@@ -6,8 +6,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 using RTSCore.Application.Authentication.Login;
+using RTSCore.Application.Common;
 using RTSCore.Domain.Entities.Users;
-using RTSCore.Infrastructure.Authentication;
 using RTSCore.Infrastructure.Persistence;
 
 namespace Tests.Application.Authentication.Login;
@@ -24,7 +24,7 @@ public sealed class LoginUserIntegrationTests(TestFixture testFixture) : IAsyncL
         using (var scope = testFixture.ServiceProvider.CreateScope())
         {
             var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            var passwordHasher = scope.ServiceProvider.GetRequiredService<PasswordHasher>();
+            var passwordHasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
 
             user = new User("testName", passwordHasher.Hash("testPass"));
             token = TestData.CreateRefreshToken(user.Id);

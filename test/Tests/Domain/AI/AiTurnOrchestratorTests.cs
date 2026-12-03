@@ -85,8 +85,8 @@ public sealed class AiTurnOrchestratorTests
     private static AiTurnOrchestrator CreateOrchestrator() => new(
         TestData.AiCatalog,
         UnitCatalog,
-        new AiRecruiter(UnitCatalog, TestData.AiCatalog, TestData.AiBudgetWeights),
-        new AiConstructor(TestData.AiCatalog, BuildingCatalog, TestData.AiBudgetWeights),
+        new AiRecruiter(UnitCatalog, TestData.AiCatalog),
+        new AiConstructor(TestData.AiCatalog, BuildingCatalog),
         DiplomacyConfig
     );
 }

@@ -9,7 +9,7 @@ public static class AuthErrors
     );
 
     public static Error Unauthorized(string message) => new(
-        "Auth.Unatorized",
+        "Auth.Unauthorized",
         message,
         ErrorType.Unauthorized
     );

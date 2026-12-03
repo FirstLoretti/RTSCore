@@ -18,11 +18,11 @@ public sealed class LoginUserCommandHandler(
     public async Task<Result<AuthResponse>> Handle(LoginUserCommand request, CancellationToken ct)
     {
         var user = await unitOfWork.UserRepository.GetAsync(request.Name, ct);
-        if (user == null || passwordHasher.Verify(request.Password, user.PasswordHash))
+        if (user == null || !passwordHasher.Verify(request.Password, user.PasswordHash))
             return AuthErrors.InvalidCredentials;
 
         var refreshToken = refreshTokenGenerator.Generate();
-        var accessToken = jwtTokenGenerator.Generate(user);
+        var accessToken = jwtTokenGenerator.GenerateToken(user);
 
         var refreshTokenEntity = new RefreshToken(user.Id, refreshToken, DateTime.UtcNow.AddDays(30));
 

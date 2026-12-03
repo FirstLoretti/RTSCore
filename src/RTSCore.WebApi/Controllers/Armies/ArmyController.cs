@@ -23,9 +23,9 @@ public sealed class ArmyController(IMediator mediator) : ControllerBase
     public async Task<IActionResult> CreateArmy(CreateArmyRequest request, CancellationToken ct)
     {
         var command = new CreateArmyCommand(new CityId(request.CityId), request.GeneralType);
-        var result = await mediator.Send(command, ct);
+        var armyId = await mediator.Send(command, ct);
 
-        return Ok(result.Value);
+        return Ok(armyId.Value);
     }
 
     [HttpPost("{armyId:guid}/units")]

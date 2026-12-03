@@ -26,7 +26,7 @@ public class AiConstructorTests
             AiUtility = 2
         };
         var catalog = new BuildingCatalog([building1, building2]);
-        var aiConstructor = new AiConstructor(TestData.AiCatalog, catalog, TestData.AiBudgetWeights);
+        var aiConstructor = new AiConstructor(TestData.AiCatalog, catalog);
 
         aiConstructor.StartConstruction(faction, AiPersonalityType.Conqueror, [city]);
 
@@ -44,7 +44,7 @@ public class AiConstructorTests
         var building2 = CreateBuildingTemplate() with { Type = BuildingType.Market, Cost = faction.Gold + 1, AiUtility = 2 };
         var catalog = new BuildingCatalog([building1, building2]);
         var expectedGold = faction.Gold - building1.Cost * 2;
-        var aiConstructor = new AiConstructor(TestData.AiCatalog, catalog, TestData.AiBudgetWeights);
+        var aiConstructor = new AiConstructor(TestData.AiCatalog, catalog);
 
         aiConstructor.StartConstruction(faction, AiPersonalityType.Conqueror, [city1, city2]);
 

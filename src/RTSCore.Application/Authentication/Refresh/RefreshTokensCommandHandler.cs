@@ -35,7 +35,7 @@ public sealed class RefreshTokensCommandHandler(
             return refreshResult.Error;
         }
 
-        string newAccessToken = jwtTokenProvider.Generate(user);
+        string newAccessToken = jwtTokenProvider.GenerateToken(user);
         string newRefreshToken = refreshTokenGenerator.Generate();
         var newRefreshTokenEntity = new RefreshToken(accessResult.Value, newRefreshToken, DateTime.UtcNow.AddDays(30));
 

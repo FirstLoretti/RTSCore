@@ -17,7 +17,7 @@ public sealed class JwtTokenProvider(IOptions<JwtSettings> jwtSettings) : IJwtTo
 {
     private readonly JwtSettings _jwtSettings = jwtSettings.Value;
 
-    public string Generate(User user)
+    public string GenerateToken(User user)
     {
         var claims = new[]
         {

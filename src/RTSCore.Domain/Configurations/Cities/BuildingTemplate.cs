@@ -1,5 +1,3 @@
-using System.Collections.Frozen;
-
 using RTSCore.Domain.Entities.Armies;
 using RTSCore.Domain.Entities.Cities;
 
@@ -17,5 +15,5 @@ public sealed record BuildingTemplate
     public required IReadOnlyCollection<CityType> AllowedCityTypes { get; init; }
     public IReadOnlyCollection<BuildingType> RequiredBuildings { get; init; } = [];
     public IReadOnlyCollection<BuildingEffect> Effects { get; init; } = [];
-    public FrozenDictionary<UnitType, int> Garrison { get; init; } = FrozenDictionary<UnitType, int>.Empty;
+    public IReadOnlyDictionary<UnitType, int> Garrison { get; init; } = new Dictionary<UnitType, int>();
 }

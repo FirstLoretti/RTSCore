@@ -74,7 +74,7 @@ public class CityTests
 
             var options = city.GetConstructableBuildings(TestData.BuildingCatalog.AllTemplates);
 
-            options.Select(o => o.Type).Should().NotContain([BuildingType.ReqruitBarrack, BuildingType.CultivatedFieldsComplex]);
+            options.Select(o => o.Type).Should().NotContain([BuildingType.ReqruitBarrack, BuildingType.CultivatedFieldComplex]);
             options.Select(o => o.Type).Should().Contain([BuildingType.MilitiaBarrack, BuildingType.CultivatedField]);
         }
     }
@@ -104,7 +104,7 @@ public class CityTests
             var market = TestData.BuildingCatalog.GetTemplate(BuildingType.Market);
             var bigMarket = TestData.BuildingCatalog.GetTemplate(BuildingType.BigMarket);
             var field = TestData.BuildingCatalog.GetTemplate(BuildingType.CultivatedField);
-            var fieldComplex = TestData.BuildingCatalog.GetTemplate(BuildingType.CultivatedFieldsComplex) with { TurnsToConstruct = 2 };
+            var fieldComplex = TestData.BuildingCatalog.GetTemplate(BuildingType.CultivatedFieldComplex) with { TurnsToConstruct = 2 };
 
             city1.ConstructInstantly(market);
             city2.ConstructInstantly(field);
@@ -130,7 +130,7 @@ public class CityTests
             turnEvent.TaxesIncome.Should().Be((int)(city1.Population * TestData.CityConfiguration.TaxPerCitizen));
 
             city1.Buildings.Single(b => b.Type == BuildingType.BigMarket).IsConstructed.Should().BeTrue();
-            city2.Buildings.Single(b => b.Type == BuildingType.CultivatedFieldsComplex).TurnsToConstruct.Should().Be(1);
+            city2.Buildings.Single(b => b.Type == BuildingType.CultivatedFieldComplex).TurnsToConstruct.Should().Be(1);
         }
     }
 

@@ -5,7 +5,7 @@ namespace RTSCore.Application.Authentication;
 
 public interface IJwtTokenProvider
 {
-    string Generate(User user);
+    string GenerateToken(User user);
 
     Result<UserId> ValidateExpiredToken(string token);
 }

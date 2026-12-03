@@ -20,7 +20,7 @@ public sealed class RegisterUserCommandHandler(
         var user = await CreateUser(request, ct);
         if (user.IsFailure) return user.Error;
 
-        var accessToken = jwtTokenGenerator.Generate(user.Value);
+        var accessToken = jwtTokenGenerator.GenerateToken(user.Value);
         var refreshToken = refreshTokenGenerator.Generate();
         var refreshTokenEntity = new RefreshToken(user.Value.Id, refreshToken, DateTime.UtcNow.AddDays(30));
 

@@ -32,7 +32,7 @@ public sealed class RefreshTokenHandlerIntegrationTests(TestFixture testFixture)
             var user = new User("name", "pass");
             refreshToken = refreshTokenGenerator.Generate();
             refreshTokenEntity = TestData.CreateRefreshToken(userId: user.Id, token: refreshToken);
-            accessToken = jwtTokenProvider.Generate(user);
+            accessToken = jwtTokenProvider.GenerateToken(user);
 
             context.Users.Add(user);
             context.RefreshTokens.Add(refreshTokenEntity);

@@ -18,14 +18,14 @@ public sealed class AiRecruiter
 
     private readonly UnitCatalog _unitCatalog;
     private readonly FrozenDictionary<AiPersonalityType, ImmutableArray<ProductionOption<UnitType>>> _unitsByPersonality;
-    private readonly AiBudgetWeights _budgetWeights;
+    private readonly FrozenDictionary<AiPersonalityType, AiBudgetWeights> _budgetByPersonality;
 
-    public AiRecruiter(UnitCatalog unitCatalog, AiCatalog aiCatalog, AiBudgetWeights budgetWeights)
+    public AiRecruiter(UnitCatalog unitCatalog, AiCatalog aiCatalog)
     {
         _unitCatalog = unitCatalog;
-        _budgetWeights = budgetWeights;
 
-        var tempDic = new Dictionary<AiPersonalityType, ImmutableArray<ProductionOption<UnitType>>>();
+        var unitsDic = new Dictionary<AiPersonalityType, ImmutableArray<ProductionOption<UnitType>>>();
+        var weightsDic = new Dictionary<AiPersonalityType, AiBudgetWeights>();
 
         foreach (var personality in aiCatalog.AllPersonalities)
         {
@@ -40,10 +40,12 @@ public sealed class AiRecruiter
                 }
             }
 
-            tempDic[personality.Type] = [.. units.OrderByDescending(u => u.AiUtility)];
+            unitsDic[personality.Type] = [.. units.OrderByDescending(u => u.AiUtility)];
+            weightsDic[personality.Type] = personality.BudgetWeights;
         }
 
-        _unitsByPersonality = tempDic.ToFrozenDictionary();
+        _unitsByPersonality = unitsDic.ToFrozenDictionary();
+        _budgetByPersonality = weightsDic.ToFrozenDictionary();
     }
 
     public void StartRecruitment(
@@ -54,7 +56,7 @@ public sealed class AiRecruiter
     )
     {
         var orderedUnits = _unitsByPersonality[personalityType];
-        var availableGold = (int)(faction.Gold * _budgetWeights.Recruitment);
+        var availableGold = (int)(faction.Gold * _budgetByPersonality[personalityType].Recruitment);
 
         foreach (var unit in orderedUnits)
         {

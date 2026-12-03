@@ -5,6 +5,5 @@ public enum UnitType
     Peasant,
     PeasantArcher,
     Militia,
-    MilitiaArcher,
-    Knight
+    MilitiaArcher
 }

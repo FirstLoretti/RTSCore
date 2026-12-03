@@ -1,5 +1,4 @@
 {
-  "GameConfigurations": {
     "Units": [
         {
           "Type": "Peasant",
@@ -16,7 +15,7 @@
           "Category": "Infantry",
           "AiUtility": 50,
           "RequiredBuilding": "ReqruitBarrack",
-          "ProductuionCategory": "Military"
+          "ProductionCategory": "Military"
         },
         {
           "Type": "PeasantArcher",
@@ -33,7 +32,7 @@
           "Category": "RangeInfantry",
           "AiUtility": 50,
           "RequiredBuilding": "ReqruitBarrack",
-          "ProductuionCategory": "Military"
+          "ProductionCategory": "Military"
         },
         {
           "Type": "Militia",
@@ -50,7 +49,7 @@
           "Category": "Infantry",
           "AiUtility": 67,
           "RequiredBuilding": "MilitiaBarrack",
-          "ProductuionCategory": "Military"
+          "ProductionCategory": "Military"
         },
         {
           "Type": "MilitiaArcher",
@@ -67,7 +66,7 @@
           "Category": "RangeInfantry",
           "AiUtility": 67,
           "RequiredBuilding": "MilitiaBarrack",
-          "ProductuionCategory": "Military"
+          "ProductionCategory": "Military"
         }
     ],
     "UnitConfiguration" : {
@@ -123,7 +122,7 @@
             "Settlement",
             "Village"
           ],
-          "Category": "Military",
+          "ProductionCategory": "Military",
           "AiUtility": 50,
           "Garrison": {
             "Peasant": 2,
@@ -136,7 +135,7 @@
           "Cost": 3000,
           "TurnsToConstruct": 4,
           "AllowedCityTypes": ["Settlement"],
-          "Category": "Military",
+          "ProductionCategory": "Military",
           "AiUtility": 50,
           "RequiredBuildings": ["ReqruitBarrack"],
           "Effects": []
@@ -150,7 +149,7 @@
             "Settlement",
             "Village"
           ],
-          "Category": "Economic",
+          "ProductionCategory": "Economic",
           "AiUtility": 50,
           "Effects": [
             {
@@ -168,7 +167,7 @@
             "Settlement",
             "Village"
           ],
-          "Category": "Economic",
+          "ProductionCategory": "Economic",
           "AiUtility": 50,
           "Effects": [
             {
@@ -182,12 +181,12 @@
           ]
         },
         {
-          "Type": "CultivatedFieldsComplex",
+          "Type": "CultivatedFieldComplex",
           "DisplayName": "Комплекс Обрабатываемых Полей",
           "Cost": 1500,
           "TurnsToConstruct": 4,
           "AllowedCityTypes": ["Settlement"],
-          "Category": "Economic",
+          "ProductionCategory": "Economic",
           "AiUtility": 50,
           "Effects": [
               {
@@ -314,5 +313,4 @@
       "MaxX": 2000,
       "MaxY": 2000
     }
-  }
 }

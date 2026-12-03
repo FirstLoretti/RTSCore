@@ -109,7 +109,7 @@ public static class TestData
             BuildingType.Market,
             BuildingType.BigMarket,
             BuildingType.CultivatedField,
-            BuildingType.CultivatedFieldsComplex
+            BuildingType.CultivatedFieldComplex
         ]
     );
 
@@ -207,7 +207,7 @@ public static class TestData
             CreateBuildingTemplate() with
             {
                 TurnsToConstruct = 1,
-                Type = BuildingType.CultivatedFieldsComplex,
+                Type = BuildingType.CultivatedFieldComplex,
                 RequiredBuildings = [BuildingType.CultivatedField],
                 Effects = [new(BuildingEffectType.PopulationGrowth, 0.5f)]
             }

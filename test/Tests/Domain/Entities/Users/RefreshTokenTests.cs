@@ -5,7 +5,7 @@ using RTSCore.Domain.Errors;
 
 using static Tests.TestData;
 
-namespace Tests.Application.Authentication;
+namespace Tests.Domain.Entities.Users;
 
 public sealed class RefreshTokenTests
 {

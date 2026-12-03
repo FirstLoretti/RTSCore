@@ -7,5 +7,5 @@ public enum BuildingType
     Market,
     BigMarket,
     CultivatedField,
-    CultivatedFieldsComplex
+    CultivatedFieldComplex
 }
