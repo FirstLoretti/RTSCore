@@ -60,7 +60,7 @@ public sealed class CreateArmyEndPointTests(TestFixture testFixture) : IAsyncLif
     }
 
     [Fact]
-    public async Task CreateArmy_ShouldCreateInDbAndReturnOk()
+    public async Task CreateArmy_ShouldCreateInDbAndReturnOK()
     {
         var city = TestData.CreateCity();
 

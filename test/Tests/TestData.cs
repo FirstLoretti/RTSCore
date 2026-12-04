@@ -320,8 +320,8 @@ public static class TestData
 
     public static User CreateUser(
         string? name = null,
-        string? password = null
-    ) => new(name ?? "testName", password ?? "testPass");
+        string? passwordHash = null
+    ) => new(name ?? "testName", passwordHash ?? "testHash");
 
     public static readonly GameConfigurations GameConfigurations = new()
     {

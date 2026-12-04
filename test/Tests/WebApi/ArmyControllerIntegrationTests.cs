@@ -15,10 +15,10 @@ using static Tests.TestData;
 namespace Tests.WebApi;
 
 [Collection("TestCollection")]
-public sealed class ArmyIntegrationTests(TestFixture testFixture) : IAsyncLifetime
+public sealed class ArmyControllerIntegrationTests(TestFixture testFixture) : IAsyncLifetime
 {
     [Fact]
-    public async Task RecruitUnit_ShouldReturnOk()
+    public async Task RecruitUnit_ShouldReturnOK()
     {
         var faction = CreateFaction();
         var city = CreateCity(faction.CampaignId, factionType: faction.Type);
