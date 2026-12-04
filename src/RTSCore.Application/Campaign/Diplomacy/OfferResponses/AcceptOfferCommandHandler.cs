@@ -31,7 +31,8 @@ public sealed class AcceptOfferCommandHandler(
 
         if (result.IsFailure) return result;
 
-        offer.Accept();
+        var offerResult = offer.Accept();
+        if (offerResult.IsFailure) return offerResult;
 
         await unitOfWork.SaveChangesAsync(ct);
         return Result.Success();
